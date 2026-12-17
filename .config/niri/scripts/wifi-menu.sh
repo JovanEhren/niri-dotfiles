@@ -6,8 +6,9 @@
 pkill -x rofi && exit 0
 THEME=~/.config/niri/rofi/dropdown.rasi
 
-menu() {  # $1 = prompt; reads items on stdin
-    rofi -dmenu -i -p "$1" -theme "$THEME" -no-custom
+menu() {  # $1 = prompt, extra rofi options after it; reads items on stdin
+    local prompt="$1"; shift
+    rofi -dmenu -i -p "$prompt" -theme "$THEME" -no-custom "$@"
 }
 
 if [ "$(nmcli radio wifi)" != "enabled" ]; then
@@ -44,7 +45,10 @@ for r in "${rows[@]}"; do
     lines+=("$label"); ssid_of["$label"]=$ssid; used_of["$label"]=$used; secure_of["$label"]=$secure
 done
 
-choice=$( { printf '%s\n' "${lines[@]}"; printf '󰑐  Rescan\n󰖪  Turn Wi-Fi off\n󰒓  Network settings\n'; } | menu "󰖩 Wi-Fi" ) || exit 0
+# Actions go first so they stay visible however many networks there are;
+# the first network (the connected one, if any) starts highlighted.
+choice=$( { printf '󰑐  Rescan\n󰖪  Turn Wi-Fi off\n󰒓  Network settings\n'; printf '%s\n' "${lines[@]}"; } |
+          menu "󰖩 Wi-Fi" -selected-row $(( ${#lines[@]} > 0 ? 3 : 0 )) ) || exit 0
 
 case "$choice" in
     *"Rescan")           nmcli dev wifi rescan 2>/dev/null; sleep 2; exec "$0" ;;
