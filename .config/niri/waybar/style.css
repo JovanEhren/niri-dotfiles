@@ -1,0 +1,127 @@
+@import "colors.css";
+
+* {
+    all: unset;
+    font-family: "Monocraft Nerd Font", "JetBrainsMono Nerd Font Propo", "Google Sans Flex", "Roboto","Noto Sans Japanese";
+}
+
+.bar1 { 
+    font-size: 14px;
+    border-radius: 0px;
+    background-color: @bg1;
+}
+
+.modules-left,
+.modules-right,
+.modules-center{
+    color: @bg0h;
+    padding: 1px 10px;
+    border-radius: 99px;
+    margin-top: -2px;
+    margin-bottom: -2px
+}
+
+.modules-right{
+    background-color: @bg1;
+    padding-left: 15px;
+}
+
+tooltip{
+    background-color: @bg1;
+    color: @bg0h;
+    border-radius: 15px;
+    /*border: 1px solid rgba(204, 36, 29, 0.75);*/
+}
+
+#tray {
+    margin: 0 0px 0 0;
+}
+
+#memory {
+    margin: 0;
+}
+
+#clock{
+    font-weight: bold;
+    background-color: @bg2;
+    border-radius: 99px;
+    margin: 6px 0px;
+    padding: 5px 12px;
+}
+
+#workspaces{
+    background-color: @bg2;
+    padding: 4px 4px;
+    margin: 5px;
+    border-radius: 99px;
+    margin-left: -3px;
+}
+
+#workspaces button{
+    background-color: @bg3;
+    padding: 0px 4px 0px 6px;   /* Monocraft glyphs sit left of centre; nudge right */
+    border-radius: 99px;
+    margin: 0 2px;
+    transition: all 200ms ease-in-out;
+    min-width: 10px;
+}
+
+#workspaces button.active{
+    padding: 0px 12px 0px 16px; /* Monocraft glyphs sit left of centre; nudge right */
+    background-color: @bg5;
+    color: @bg3;
+}
+
+#workspaces button.empty{
+    color: @grey1;
+}
+
+#workspaces button.active.empty{
+    color: @bg1;
+    background-color: @bg5;
+}
+
+#battery {
+    background-color: @bg5;
+    margin: 10px 0 10px 0;
+    padding: 3px 6px;
+    border-radius: 99px;
+    font-weight: 500;
+    color: @bg1;
+}
+
+#network{
+    margin-right: 5px;
+    margin-left: -3px;
+}
+
+#language{
+    margin-right: 0px
+}
+
+#custom-menu{
+    font-size: 15px;
+    margin-right: 17px;
+    margin-left: 8px;
+    font-size: 20px;
+}
+
+#custom-fmenu{
+    color: @grey0;
+    background-color: @bg5;
+    padding: 0px 2px 0px 2px;
+    border-radius: 99px;
+    margin-top: 11px;
+    margin-bottom: 10px;
+    margin-right: 0;
+    font-size: 11px;
+}
+
+/* niri always keeps one spare empty workspace at the end; hide it while it's empty */
+#workspaces button.empty:last-child {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    font-size: 0;
+    background-color: transparent;
+}

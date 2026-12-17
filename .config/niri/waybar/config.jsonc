@@ -1,0 +1,133 @@
+[
+    {
+        "spacing": 18,
+        "name": "bar1",
+        "layer": "top",
+        "margin-top": 0,
+        "margin-bottom": 0,
+        "margin-left": 0,
+        "margin-right": 0,
+        "modules-right": [
+            "tray",
+            "memory",
+            "cpu",
+            "wireplumber",
+            "backlight",
+            "battery",
+            "network",
+            "niri/language",
+            "custom/menu"
+        ],
+        "modules-left": [
+            "niri/workspaces"
+        ],
+        "modules-center": [
+            "clock"
+        ],
+        "custom/menu": {
+            "format": "󰣇",
+            "on-click": "swaync-client -t -sw",
+            "tooltip": false,
+            "on-click-right": "swaync-client -d -sw"
+        },
+        "tray": {
+            "icon-size": 15,
+            "spacing": 8
+        },
+        "cpu": {
+            "format": "{usage}%  <span font='JetBrainsMono Nerd Font Propo' size=\"115%\"></span>",
+            "tooltip": true,
+            "interval": 2
+        },
+        "wireplumber": {
+            "format": "{volume}%  <span size=\"110%\">{icon}</span>",
+            "format-bluetooth": "{volume}%  <span size=\"110%\">{icon}  </span>",
+            "format-muted": "",
+            "format-icons": {
+                "headphone": "",
+                "hands-free": "",
+                "headset": "",
+                "phone": "",
+                "phone-muted": "",
+                "portable": "",
+                "car": "",
+                "default": [
+                    "",
+                    "",
+                    ""
+                ]
+            },
+            "scroll-step": 1,
+            "on-click": "pavucontrol",
+            "ignored-sinks": [
+                "Easy Effects Sink"
+            ]
+        },
+        "network": {
+            "interface": "wlp0s20f3",
+            "format": "{ifname}",
+            "format-wifi": "<span size=\"110%\">{icon}</span>",
+            "format-icons": [
+                ""
+            ],
+            "format-ethernet": "{ipaddr}/{cidr} 󰊗",
+            "format-disconnected": "",
+            "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+            "tooltip-format-wifi": "{essid} {signalStrength}%",
+            "tooltip-format-ethernet": "{ifname} ",
+            "tooltip-format-disconnected": "Disconnected",
+            "max-length": 50,
+            "tooltip": true,
+            "on-click": "~/.config/niri/scripts/wifi-menu.sh",
+            "on-click-right": "nm-connection-editor"
+        },
+        "clock": {
+            "interval": 60,
+            "format": "{:%I:%M %p}",
+            "max-length": 25,
+            "tooltip-format": "<tt>{calendar}</tt>",
+            "on-click": "~/.config/niri/scripts/calendar.sh",
+            "calendar": {
+                "mode": "month",
+                "weeks-pos": "",
+                "format": {
+                    "today": "<b><u>{}</u></b>"
+                }
+            }
+        },
+        "battery": {
+            "format": "{capacity}%",
+            "format-icons": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "tooltip": true
+        },
+        "backlight": {
+            "format": "{percent}%  <span size=\"110%\">{icon}</span>",
+            "format-icons": [
+                "󰃞",
+                "󰃟",
+                "󰃠"
+            ],
+            "on-scroll-up": "brightnessctl set 1%+",
+            "on-scroll-down": "brightnessctl set 1%-",
+            "tooltip": false
+        },
+        "niri/workspaces": {
+            "format": "{index}"
+        },
+        "niri/language": {
+            "format": "UK",
+            "tooltip-format": "{long}"
+        },
+        "memory": {
+            "interval": 2,
+            "format": "{percentage}%  <span size=\"115%\"></span>",
+            "tooltip-format": "{used:0.1f}G / {total:0.1f}G used"
+        }
+    }
+]

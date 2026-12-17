@@ -1,0 +1,51 @@
+@import "colors.rasi"
+
+* {
+    font: "Monocraft Nerd Font 11";
+    background-color: transparent;
+    text-color: @bg0h;
+    margin: 0px;
+    padding: 0px;
+}
+
+window{
+    background-color: @background;
+    width: 50%;
+    border-radius: 14px;
+    padding: 15px 25px 15px 25px;
+    border: 2px solid;
+    border-color: @active;
+}
+
+mainbox{
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar{
+    color: @grey0;
+    children: [ prompt, entry ];
+}
+prompt{
+}
+
+listview{
+    children: [ element ];
+    spacing: 5px;
+    lines: 8;
+    fixed-height: true;
+}
+
+element{
+    background-color: @bg2;
+    children: [ element-icon, element-text ];
+    margin: 2px;
+    padding: 9px;
+    border-radius: 10px;
+}
+element selected.normal {
+    background-color: @selected;
+}
+element-text selected.normal{
+    text-color: @bg1;
+}

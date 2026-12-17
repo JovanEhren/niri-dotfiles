@@ -1,0 +1,31 @@
+# Wallpaper -> colours for niri. Run by ~/.config/niri/scripts/wallpaper.sh
+
+[config]
+caching = false
+
+[templates.swaync]
+input_path  = "~/.config/matugen/templates/swaync.css"
+output_path = "~/.config/swaync/style.css"
+post_hook   = "swaync-client -rs >/dev/null 2>&1 &"
+
+[templates.wlogout]
+input_path  = "~/.config/matugen/templates/wlogout.css"
+output_path = "~/.config/wlogout/style.css"
+
+# ── niri (J9133 waybar, rofi menus, hyprlock, window borders) ──
+[templates.niri_waybar]
+input_path  = "~/.config/matugen/templates/niri-waybar-colors.css"
+output_path = "~/.config/niri/waybar/colors.css"
+post_hook   = "pkill -USR2 -x waybar >/dev/null 2>&1 &"
+
+[templates.niri_rofi]
+input_path  = "~/.config/matugen/templates/niri-rofi-colors.rasi"
+output_path = "~/.config/niri/rofi/colors.rasi"
+
+[templates.niri_hyprlock]
+input_path  = "~/.config/matugen/templates/niri-hyprlock-colors.conf"
+output_path = "~/.config/niri/hyprlock-colors.conf"
+
+[templates.niri_borders]
+input_path  = "~/.config/matugen/templates/niri-colors.kdl"
+output_path = "~/.config/niri/colors.kdl"

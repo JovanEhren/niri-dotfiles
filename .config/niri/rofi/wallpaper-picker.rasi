@@ -1,0 +1,116 @@
+@import "colors.rasi"
+
+* {
+    font:                       "Monocraft Nerd Font 11";
+    background-color:           transparent;
+    text-color:                 @foreground;
+    margin:                     0px;
+    padding:                    0px;
+}
+
+window {
+    background-color:           @background;
+    border:                     2px solid;
+    border-color:               @active;
+    border-radius:              16px 16px 0 0;
+    width:                      65%;
+    height: 100%;
+    padding:                    24px;
+    location:                   north;
+    anchor:                     north;
+    y-offset:                   20px;
+    transparency:               "real";
+}
+
+mainbox {
+    spacing:                    20px;
+    children:                   [ inputbar, message, listview ];
+}
+
+inputbar {
+    background-color:           @background-alt;
+    border-radius:              12px;
+    padding:                    12px 16px;
+    spacing:                    12px;
+    children:                   [ icon-search, entry ];
+}
+
+icon-search {
+    expand:                     false;
+    filename:                   "search";
+    size:                       20px;
+    vertical-align:             0.5;
+}
+
+entry {
+    placeholder:                "Search wallpapers...";
+    placeholder-color:          @grey0;
+    text-color:                 @foreground;
+    vertical-align:             0.5;
+    cursor:                     text;
+    case-sensitivity:           false;
+}
+
+message {
+    padding:                    4px;
+}
+
+textbox {
+    text-color:                 @grey0;
+    font:                       "Monocraft Nerd Font 9";
+}
+
+listview {
+    columns:                    4;
+    lines:                      3;
+    spacing:                    8px;
+    fixed-height:               true;
+    fixed-columns:              true;
+    cycle:                      true;
+    layout:                     vertical;
+    scrollbar:                  false;
+}
+
+element {
+    background-color:           transparent;
+    border-radius:              10px;
+    padding:                    4px;
+    orientation:                vertical;
+    spacing:                    4px;
+    cursor:                     pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:           transparent;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:           @background-alt;
+    border-radius:              14px;
+}
+
+element selected.normal {
+    background-color:           @background-alt;
+    border:                     2px solid;
+    border-color:               @selected;
+    border-radius:              14px;
+}
+
+element-icon {
+    background-color:           transparent;
+    size:                       150px;
+    border-radius:              8px;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    cursor:                     pointer;
+}
+
+element-text {
+    text-color:                 @grey0;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    font:                       "Monocraft Nerd Font 9";
+    cursor:                     pointer;
+}

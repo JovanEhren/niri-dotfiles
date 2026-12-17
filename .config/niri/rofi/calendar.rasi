@@ -1,0 +1,36 @@
+/* Calendar popup under the clock: month grid in the message box, buttons below. */
+@import "dropdown.rasi"
+
+window {
+    location: north;
+    anchor:   north;
+    x-offset: 0px;
+    width:    360px;
+    padding:  14px;
+}
+
+message {
+    padding: 16px 12px;
+}
+
+textbox {
+    font: "Monocraft Nerd Font 13";
+}
+
+mainbox {
+    spacing: 12px;
+}
+
+mainbox {
+    children: [ message, listview ];
+}
+
+listview {
+    columns: 3;
+    lines:   1;
+    dynamic: false;
+}
+
+element-text {
+    horizontal-align: 0.5;
+}

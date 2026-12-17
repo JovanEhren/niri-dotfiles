@@ -1,0 +1,4 @@
+/* Global rofi settings. The niri menus pass their own themes with -theme. */
+configuration {
+    dpi: 0;   /* size text for the real screen, so menus look the same on scaled displays */
+}

@@ -1,0 +1,77 @@
+/* Small dropdown menus under the bar (Wi-Fi, calendar). Colours come from colors.rasi (matugen). */
+@import "colors.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+* {
+    background-color: transparent;
+    text-color:       @foreground;
+}
+
+window {
+    location:         north east;
+    anchor:           north east;
+    x-offset:         -70px;
+    y-offset:         8px;
+    width:            360px;
+    border:           2px solid;
+    border-color:     @selected;
+    border-radius:    14px;
+    background-color: @background;
+    padding:          10px;
+}
+
+mainbox {
+    spacing:  8px;
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    background-color: @background-alt;
+    border-radius:    10px;
+    padding:          8px 12px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt { text-color: @selected; }
+entry  { text-color: @text; placeholder: ""; }
+
+message {
+    background-color: @background-alt;
+    border-radius:    10px;
+    padding:          10px;
+}
+
+textbox {
+    text-color:       @text;
+    horizontal-align: 0.5;
+}
+
+listview {
+    lines:   10;
+    dynamic: true;
+    fixed-height: false;
+    spacing: 4px;
+    scrollbar: false;
+}
+
+element {
+    padding:       7px 10px;
+    border-radius: 10px;
+}
+
+element {
+    text-color: @text;
+}
+
+element-text {
+    text-color: inherit;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color:       @background;
+}
