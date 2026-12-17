@@ -55,7 +55,7 @@ fc-cache -f
 Back up your own `~/.config/niri`, `rofi`, `swaync`, `wlogout`, `matugen` and `fastfetch` first, then:
 
 ```sh
-git clone https://github.com/<you>/niri-dotfiles.git
+git clone https://github.com/JovanEhren/niri-dotfiles.git
 cp -r niri-dotfiles/.config/* ~/.config/
 ```
 
